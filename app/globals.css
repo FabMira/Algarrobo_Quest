@@ -1,26 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@300;400;500;600;700;800&family=Manrope:wght@200;300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   Design Tokens — "Forest Quest 8-Bit" (The Adventurer's Ledger)
+   ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-retro: "Press Start 2P", monospace;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Manrope", sans-serif;
+
+  --color-background:              #fefdf1;
+  --color-surface:                 #fefdf1;
+  --color-surface-container-low:   #fbfaed;
+  --color-surface-container:       #f5f5e6;
+  --color-surface-container-high:  #efefe0;
+  --color-surface-container-highest: #e9e9da;
+  --color-surface-dim:             #e3e4d4;
+  --color-surface-variant:         #e9e9da;
+  --color-surface-tint:            #21733d;
+
+  --color-on-background:           #373830;
+  --color-on-surface:              #373830;
+  --color-on-surface-variant:      #64655c;
+
+  --color-primary:                 #21733d;
+  --color-primary-dim:             #0e6632;
+  --color-primary-container:       #abfeba;
+  --color-on-primary:              #ffffff;
+  --color-on-primary-container:    #0b6430;
+  --color-inverse-primary:         #abfeba;
+
+  --color-secondary:               #006d8c;
+  --color-secondary-container:     #8edcff;
+  --color-on-secondary:            #ffffff;
+  --color-on-secondary-container:  #004e65;
+
+  --color-tertiary:                #666558;
+  --color-tertiary-container:      #fdfae9;
+  --color-on-tertiary:             #ffffff;
+  --color-on-tertiary-container:   #605f53;
+
+  --color-error:                   #be2d06;
+  --color-error-container:         #f95630;
+  --color-on-error:                #ffffff;
+  --color-on-error-container:      #520c00;
+
+  --color-outline:                 #818177;
+  --color-outline-variant:         #babaaf;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
 }
+
+.font-retro    { font-family: var(--font-retro); }
+.font-headline { font-family: var(--font-headline); }
+
+.pixel-border {
+  border: 4px solid currentColor;
+  image-rendering: pixelated;
+}
+
+.pixel-shadow-green { box-shadow: 8px 8px 0px #21733d; }
+.pixel-shadow-blue  { box-shadow: 8px 8px 0px #006d8c; }
+.pixel-shadow-sm    { box-shadow: 4px 4px 0px rgba(55,56,48,0.25); }
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,0.03) 3px,
+    rgba(0,0,0,0.03) 4px
+  );
+}
+
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.progress-bar-fill {
+  animation: progress-fill 0.8s ease-out;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface-container); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline);
+  border: 2px solid var(--color-surface-container);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
